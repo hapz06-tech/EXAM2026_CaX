@@ -1,0 +1,2 @@
+# Trang web quản lý sản phẩm
+Đây là trang web quản lý danh sách sản phẩm, trang bao gồm phần header hiển thị tên, bên trái là phần nhập sản phẩm mới, bên phải trang là phần table hiển thị danh sách sản phẩm
