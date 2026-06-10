@@ -33,6 +33,7 @@
                   <label class="form-label">Tên sản phẩm</label>
                   <input
                     type="text"
+                    id="productName"
                     class="form-control"
                     placeholder="Nhập tên sản phẩm"
                   />
@@ -40,7 +41,7 @@
 
                 <div class="mb-3">
                   <label class="form-label">Danh mục</label>
-                  <select class="form-select">
+                  <select id="productCategory" class="form-select">
                     <option selected>-- Chọn danh mục --</option>
                     <option value="1">Điện thoại</option>
                     <option value="2">Máy tính bảng</option>
@@ -54,6 +55,7 @@
                   <label class="form-label">Giá</label>
                   <input
                     type="text"
+                    id="productPrice"
                     class="form-control"
                     placeholder="Nhập giá"
                   />
@@ -61,7 +63,7 @@
 
                 <div class="mb-4">
                   <label class="form-label">Trạng thái còn hàng</label>
-                  <select class="form-select">
+                  <select class="form-select" id="productStatus">
                     <option selected>Còn hàng</option>
                     <option value="het">Hết hàng</option>
                   </select>
@@ -101,7 +103,7 @@
                       <th scope="col" width="20%">TRẠNG THÁI</th>
                     </tr>
                   </thead>
-                  <tbody class="border-top">
+                  <tbody id="productListContainer" class="border-top">
                     <tr>
                       <td>1</td>
                       <td>Điện thoại iPhone 15</td>
@@ -171,5 +173,6 @@
       </div>
     </div>
     <script src="./bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/app.js"></script>
   </body>
 </html>
