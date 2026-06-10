@@ -1,122 +1,177 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      <div class="container-fluid max-w-7xl mx-auto">
+        <div class="bg-custom-blue text-white p-4 rounded-3 shadow-sm mb-4">
+          <h2 class="fw-bold mb-2">Quản lý danh sách sản phẩm</h2>
+          <p class="mb-0 text-white-50">
+            Giao diện nhập liệu và hiển thị danh sách sản phẩm một cách trực
+            quan, rõ ràng
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+              <div class="card-body p-4">
+                <h5 class="fw-bold mb-1">Thêm sản phẩm mới</h5>
+                <p class="text-muted small mb-4">
+                  Nhập đầy đủ thông tin để thêm sản phẩm vào danh sách.
+                </p>
 
-      <div className="ticks"></div>
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Tên sản phẩm</label>
+                    <input
+                      type="text"
+                      id="productName"
+                      class="form-control"
+                      placeholder="Nhập tên sản phẩm"
+                    />
+                  </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+                  <div class="mb-3">
+                    <label class="form-label">Danh mục</label>
+                    <select id="productCategory" class="form-select">
+                      <option selected>-- Chọn danh mục --</option>
+                      <option value="1">Điện thoại</option>
+                      <option value="2">Máy tính bảng</option>
+                      <option value="3">Phụ kiện</option>
+                      <option value="4">Laptop</option>
+                      <option value="5">Tai nghe</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Giá</label>
+                    <input
+                      type="text"
+                      id="productPrice"
+                      class="form-control"
+                      placeholder="Nhập giá"
+                    />
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label">Trạng thái còn hàng</label>
+                    <select class="form-select" id="productStatus">
+                      <option selected>Còn hàng</option>
+                      <option value="het">Hết hàng</option>
+                    </select>
+                  </div>
+
+                  <div class="d-flex gap-2">
+                    <button
+                      type="submit"
+                      class="btn btn-custom-blue flex-grow-1 py-2 fw-semibold"
+                    >
+                      Thêm sản phẩm
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary py-2">
+                      Làm mới form
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+              <div class="card-body p-4">
+                <h5 class="fw-bold mb-1">Danh sách sản phẩm</h5>
+                <p class="text-muted small mb-4">
+                  Danh sách sản phẩm mẫu được hiển thị từ dữ liệu hệ thống.
+                </p>
+
+                <div class="table-responsive">
+                  <table class="table table-borderless align-middle border-top">
+                    <thead>
+                      <tr class="text-uppercase">
+                        <th scope="col" width="5%">
+                          STT
+                        </th>
+                        <th scope="col" width="35%">
+                          TÊN SẢN PHẨM
+                        </th>
+                        <th scope="col" width="20%">
+                          DANH MỤC
+                        </th>
+                        <th scope="col" width="20%">
+                          GIÁ
+                        </th>
+                        <th scope="col" width="20%">
+                          TRẠNG THÁI
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="productListContainer" class="border-top">
+                      <tr>
+                        <td>1</td>
+                        <td>Điện thoại iPhone 15</td>
+                        <td>Điện thoại</td>
+                        <td>24.990.000 đ</td>
+                        <td>
+                          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-medium">
+                            Còn hàng
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="border-top">
+                        <td>2</td>
+                        <td>Máy tính bảng Samsung Galaxy Tab S9</td>
+                        <td>Máy tính bảng</td>
+                        <td>18.500.000 đ</td>
+                        <td>
+                          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-medium">
+                            Còn hàng
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="border-top">
+                        <td>3</td>
+                        <td>Chuột Logitech MX Master 3S</td>
+                        <td>Phụ kiện</td>
+                        <td>2.490.000 đ</td>
+                        <td>
+                          <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 fw-medium">
+                            Hết hàng
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="border-top">
+                        <td>4</td>
+                        <td>Máy tính xách tay MacBook Air M3</td>
+                        <td>Laptop</td>
+                        <td>31.990.000 đ</td>
+                        <td>
+                          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-medium">
+                            Còn hàng
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="border-top">
+                        <td>5</td>
+                        <td>Tai nghe Sony WH-1000XM5</td>
+                        <td>Tai nghe</td>
+                        <td>7.990.000 đ</td>
+                        <td>
+                          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-medium">
+                            Còn hàng
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
