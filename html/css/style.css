@@ -15,3 +15,8 @@ body {
   background-color: #2563eb;
   color: white;
 }
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+}
