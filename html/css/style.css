@@ -1,0 +1,17 @@
+body {
+  background-color: #f3f6fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-custom-blue {
+  background-color: #3b82f6 !important;
+}
+.btn-custom-blue {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+}
+.btn-custom-blue:hover {
+  background-color: #2563eb;
+  color: white;
+}
